@@ -43,75 +43,123 @@ const tracks = [
     steps: [
       {
         id: 1,
-        title: "O que e o Gov.br?",
+        title: "Conta Gov.br",
         icon: "check",
-        lessonTitle: "O que e o Gov.br?",
-        lessonSubtitle: "Primeiro passo para usar servicos publicos",
-        lessonPrompt: "Entenda a porta digital que conecta varios servicos do governo.",
-        mockTitle: "Identidade Digital",
-        mockHeading: "Voce quer entrar em qual plataforma?",
+        lessonTitle: "Criando sua conta Gov.br",
+        lessonSubtitle: "A chave de entrada para beneficios e servicos oficiais",
+        lessonPrompt: "A conta Gov.br abre a porta para Meu INSS, beneficios e outros servicos sem depender de links estranhos.",
+        mockTitle: "Acesso Oficial",
+        mockHeading: "Qual e a porta mais segura para comecar a usar servicos do governo?",
         options: [
-          { label: "Gov.br", description: "Conta unica para servicos publicos", correct: true },
-          { label: "Anuncio patrocinado", description: "Nao e a porta oficial", correct: false },
-          { label: "Site facilitador", description: "Pode confundir a usuaria", correct: false },
+          { label: "Gov.br", description: "Conta oficial para entrar em servicos publicos", correct: true },
+          { label: "Link em anuncio", description: "Pode levar para pagina errada", correct: false },
+          { label: "Site facilitador", description: "Nao e a porta oficial", correct: false },
         ],
-        tutorText: "O primeiro passo e tocar no Gov.br. Eu te ajudo a reconhecer o caminho oficial.",
-        rewardTitle: "Exploradora Inicial",
-        rewardText: "Nova badge desbloqueada!",
+        tutorText: "Comece pela porta oficial. Isso evita golpe e prepara o caminho para os outros aplicativos do governo.",
+        helpPlatform: "Gov.br",
+        helpWhere: "Gov.br",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Abra a pagina ou o aplicativo oficial do Gov.br.",
+          "Crie ou recupere o acesso usando o CPF e os dados pedidos pelo sistema.",
+          "Guarde a senha com seguranca, porque a mesma conta entra em Meu INSS, Meu SUS Digital e Carteira de Trabalho Digital.",
+        ],
+        helpDocuments: ["CPF", "Celular com internet", "Dados pessoais basicos"],
+        helpSources: [{ label: "Criar conta Gov.br", url: "https://www.gov.br/pt-br/servicos/criar-sua-conta-gov.br" }],
+        helpWarning: "Nao use anuncio, pagina estranha ou mensagem de terceiros para criar sua conta.",
+        helpNote: "A conta Gov.br nao e um beneficio. Ela e a chave para chegar aos beneficios certos.",
+        rewardTitle: "Porta aberta",
+        rewardText: "Voce aprendeu por onde comecar.",
       },
       {
         id: 2,
-        title: "Criando sua conta",
+        title: "CadUnico",
         icon: "user-plus",
-        lessonTitle: "Criando sua conta",
-        lessonSubtitle: "Abrindo a chave digital da usuaria",
-        lessonPrompt: "Aqui a usuaria aprende qual botao inicia o cadastro sem se perder.",
-        mockTitle: "Identidade Digital",
-        mockHeading: "Acesse sua conta com",
+        lessonTitle: "Organizando o Cadastro Unico",
+        lessonSubtitle: "A base de muitos programas sociais",
+        lessonPrompt: "Muitos beneficios sociais comecam com o CadUnico atualizado e com os dados da familia em ordem.",
+        mockTitle: "Programas Sociais",
+        mockHeading: "Se a pessoa quer entrar ou manter programas sociais, o que deve olhar primeiro?",
         options: [
-          { label: "Crie sua conta", description: "Primeira acao para quem ainda nao tem login", correct: true },
-          { label: "Seu banco", description: "Opcao avancada para outro momento", correct: false },
-          { label: "QR Code", description: "Nao e a melhor entrada agora", correct: false },
+          { label: "Cadastro Unico", description: "Base para varios programas sociais", correct: true },
+          { label: "App de banco", description: "Nao organiza beneficios sociais", correct: false },
+          { label: "Loja de aplicativos", description: "Nao resolve o cadastro da familia", correct: false },
         ],
-        tutorText: "O primeiro passo e clicar aqui para criar sua conta. Nao se preocupe, eu te ajudo.",
-        rewardTitle: "Conta iniciada",
-        rewardText: "Voce desbloqueou a proxima etapa.",
+        tutorText: "Antes de correr para varios beneficios, vale ver se o Cadastro Unico esta certo e atualizado.",
+        helpPlatform: "Cadastro Unico",
+        helpWhere: "CRAS + canais oficiais do MDS",
+        helpTerritory: "Federal e municipal",
+        helpSteps: [
+          "Veja se o caso e de nova inscricao ou de atualizacao cadastral.",
+          "Confirme CPF, endereco e dados da familia.",
+          "Se o cadastro estiver desatualizado, procure o atendimento municipal do Cadastro Unico ou o CRAS.",
+        ],
+        helpDocuments: ["CPF do responsavel familiar", "Documento com foto", "Dados da familia quando houver atendimento"],
+        helpSources: [
+          { label: "Cadastro Unico", url: "https://www.gov.br/mds/pt-br/acesso-a-informacao/carta-de-servicos/avaliacao-e-gestao-da-informacao-e-cadastro-unico/cadastro-unico" },
+          { label: "App Cadastro Unico", url: "https://www.gov.br/pt-br/apps/cad" },
+        ],
+        helpNote: "CadUnico atualizado costuma evitar idas e vindas em varios programas.",
+        rewardTitle: "Base organizada",
+        rewardText: "Voce aprendeu a olhar o cadastro antes do beneficio.",
+      },
+    ],
+    branches: [
+      {
+        id: "benefits-cadunico-update",
+        tree: "Arvore: Programas sociais",
+        title: "Atualizar CadUnico",
+        description: "Aprender quando e atualizacao, como conferir dados da familia e por onde continuar no municipio.",
+        icon: "user-plus",
+        milestones: ["Conferir CPF e endereco", "Entender se e inscricao ou atualizacao", "Procurar o atendimento municipal"],
       },
       {
-        id: 3,
-        title: "Seguranca e senha",
-        icon: "lock",
-        lessonTitle: "Seguranca e senha",
-        lessonSubtitle: "Proteger o acesso sem medo de errar",
-        lessonPrompt: "O app ensina seguranca digital no contexto da vida real.",
-        mockTitle: "Seguranca da Conta",
-        mockHeading: "Qual acao ajuda mais agora?",
-        options: [
-          { label: "Criar senha forte", description: "Ajuda a proteger a conta", correct: true },
-          { label: "Compartilhar senha", description: "Nao e seguro", correct: false },
-          { label: "Anotar em rede social", description: "Exposicao desnecessaria", correct: false },
-        ],
-        tutorText: "A senha precisa proteger a usuaria e ser facil de lembrar sem ficar exposta.",
-        rewardTitle: "Escudo Digital",
-        rewardText: "Sua seguranca ficou mais forte.",
+        id: "benefits-bolsa-familia",
+        tree: "Arvore: Programas sociais",
+        title: "Bolsa Familia",
+        description: "Entender regras basicas, como o CadUnico entra no caminho e onde acompanhar informacoes oficiais.",
+        icon: "star",
+        milestones: ["Ligar o beneficio ao CadUnico", "Ver regras e calendario", "Entender a porta oficial do acompanhamento"],
       },
       {
-        id: 4,
-        title: "Acessando o Meu INSS",
+        id: "benefits-tarifa-social",
+        tree: "Arvore: Programas sociais",
+        title: "Tarifa Social de Energia",
+        description: "Aprender quem pode ter desconto na conta de luz e como esse caminho conversa com o cadastro social.",
+        icon: "coin",
+        milestones: ["Entender quem pode entrar", "Ver ligacao com o CadUnico", "Acompanhar o desconto na energia"],
+      },
+      {
+        id: "benefits-meu-inss",
+        tree: "Arvore: Previdencia e assistencia",
+        title: "Meu INSS",
+        description: "Aprender a entrar, consultar extratos e acompanhar pedidos sem rodar por varios canais.",
         icon: "bank",
-        lessonTitle: "Acessando o Meu INSS",
-        lessonSubtitle: "Levando a conta para um servico real",
-        lessonPrompt: "Depois do login, a usuaria precisa saber qual plataforma resolve o objetivo dela.",
-        mockTitle: "Menu de Servicos",
-        mockHeading: "Qual plataforma a usuaria abre para previdencia?",
-        options: [
-          { label: "Meu INSS", description: "Extrato, pedidos e aposentadoria", correct: true },
-          { label: "Meu SUS Digital", description: "Focada em saude", correct: false },
-          { label: "Carteira de Trabalho", description: "Ligada a trabalho", correct: false },
-        ],
-        tutorText: "Se o objetivo e previdencia, a usuaria nao pode rodar por varios apps. O caminho aqui e o Meu INSS.",
-        rewardTitle: "Rota Conectada",
-        rewardText: "Voce ja sabe ligar conta e servico.",
+        milestones: ["Entrar com Gov.br", "Consultar extratos e pedidos", "Entender os proximos passos do atendimento"],
+      },
+      {
+        id: "benefits-bpc",
+        tree: "Arvore: Previdencia e assistencia",
+        title: "BPC",
+        description: "Entender quando o Beneficio de Prestacao Continuada pode fazer sentido e como comecar esse caminho.",
+        icon: "shield",
+        milestones: ["Descobrir se o caso pode entrar", "Separar a rota entre cadastro e pedido", "Abrir a porta oficial do beneficio"],
+      },
+      {
+        id: "benefits-maternity",
+        tree: "Arvore: Previdencia e assistencia",
+        title: "Salario-maternidade",
+        description: "Ramo para gravidez, parto, adocao e guarda quando houver direito previdenciario.",
+        icon: "heart",
+        milestones: ["Entender quando existe direito", "Separar documentos basicos", "Abrir a porta oficial do pedido"],
+      },
+      {
+        id: "benefits-goias-por-elas",
+        tree: "Arvore: Apoios locais",
+        title: "Goias por Elas",
+        description: "Aprender quando o apoio financeiro estadual para mulheres em violencia pode entrar na jornada.",
+        icon: "alert",
+        milestones: ["Entender o perfil atendido", "Conferir medida protetiva e CadUnico", "Ver a entrada pela rede oficial"],
       },
     ],
   },
@@ -152,75 +200,115 @@ const tracks = [
     steps: [
       {
         id: 1,
-        title: "Carteira Digital",
+        title: "Conta Gov.br",
         icon: "brief",
-        lessonTitle: "Carteira de Trabalho Digital",
-        lessonSubtitle: "Porta de entrada para vida profissional",
-        lessonPrompt: "A usuaria aprende qual app se relaciona mais com trabalho formal.",
-        mockTitle: "Trabalho Digital",
-        mockHeading: "Qual plataforma ajuda a comecar a vida profissional?",
+        lessonTitle: "Comecando pelo Gov.br",
+        lessonSubtitle: "A chave de entrada para trabalho digital",
+        lessonPrompt: "No trabalho digital, a conta Gov.br e a base para abrir a Carteira de Trabalho Digital e outros servicos oficiais.",
+        mockTitle: "Acesso ao Trabalho",
+        mockHeading: "Qual porta oficial ajuda a destravar os servicos de trabalho no celular?",
         options: [
-          { label: "Carteira de Trabalho Digital", description: "Base para trabalho formal", correct: true },
-          { label: "Meu SUS Digital", description: "Focada em saude", correct: false },
-          { label: "Ligue 180", description: "Canal de protecao", correct: false },
+          { label: "Gov.br", description: "Conta oficial para entrar em servicos de trabalho", correct: true },
+          { label: "Grupo de vagas", description: "Nao substitui o acesso oficial", correct: false },
+          { label: "Link enviado por terceiro", description: "Pode confundir ou expor dados", correct: false },
         ],
-        tutorText: "Para vida profissional, a porta mais clara e a Carteira de Trabalho Digital.",
-        rewardTitle: "Rota Profissional",
-        rewardText: "Voce abriu uma nova trilha de renda.",
+        tutorText: "Antes da Carteira Digital, vale garantir a chave de entrada oficial. Isso deixa a jornada mais segura e mais simples.",
+        helpPlatform: "Gov.br",
+        helpWhere: "Gov.br",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Abra a pagina ou o aplicativo oficial do Gov.br.",
+          "Crie ou recupere o acesso usando o CPF.",
+          "Use a mesma conta para entrar na Carteira de Trabalho Digital e em outros servicos do trabalho.",
+        ],
+        helpDocuments: ["CPF", "Celular com internet", "Dados pessoais basicos"],
+        helpSources: [{ label: "Criar conta Gov.br", url: "https://www.gov.br/pt-br/servicos/criar-sua-conta-gov.br" }],
+        helpWarning: "Nao entregue codigo ou senha para terceiros que prometem acelerar vaga ou beneficio.",
+        helpNote: "No começo, a melhor ajuda e acertar a porta de entrada.",
+        rewardTitle: "Entrada liberada",
+        rewardText: "Voce preparou o caminho para a vida profissional digital.",
       },
       {
         id: 2,
-        title: "Qualifica Goias",
+        title: "Carteira Digital",
         icon: "cap",
-        lessonTitle: "Cursos gratuitos em Goias",
-        lessonSubtitle: "Chegar em qualificacao sem se perder",
-        lessonPrompt: "O app aproxima a usuaria da plataforma que faz sentido para cursos.",
-        mockTitle: "Cursos e Trilhas",
-        mockHeading: "Qual programa combina mais com qualificacao rapida?",
+        lessonTitle: "Carteira de Trabalho Digital",
+        lessonSubtitle: "A porta mais direta para a vida profissional",
+        lessonPrompt: "A Carteira de Trabalho Digital ajuda a ver contratos, dados do trabalho formal e servicos ligados ao emprego.",
+        mockTitle: "Vida Profissional",
+        mockHeading: "Qual aplicativo combina mais com trabalho formal e historico profissional?",
         options: [
-          { label: "Qualifica Goias", description: "Cursos gratuitos de empregabilidade", correct: true },
-          { label: "HEMU", description: "Saude da mulher", correct: false },
-          { label: "Casa Abrigo", description: "Protecao e acolhimento", correct: false },
+          { label: "Carteira de Trabalho Digital", description: "Porta oficial do trabalho formal", correct: true },
+          { label: "Meu SUS Digital", description: "E ligado a saude", correct: false },
+          { label: "Ligue 180", description: "E ligado a protecao", correct: false },
         ],
-        tutorText: "Aqui eu levo a usuaria direto para uma porta de cursos, sem menus longos.",
-        rewardTitle: "Aprendiz Ativa",
-        rewardText: "Mais um passo para autonomia.",
+        tutorText: "Quando o tema e emprego, a Carteira Digital costuma ser a primeira tela que faz sentido abrir.",
+        helpPlatform: "Carteira de Trabalho Digital",
+        helpWhere: "App oficial CTPS Digital + Gov.br",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Baixe a Carteira de Trabalho Digital ou use a versao web oficial.",
+          "Entre com CPF e conta Gov.br.",
+          "Consulte contratos, dados da vida laboral e servicos relacionados ao trabalho.",
+        ],
+        helpDocuments: ["CPF", "Conta Gov.br"],
+        helpSources: [
+          { label: "Carteira de Trabalho Digital", url: "https://www.gov.br/pt-br/temas/carteira-de-trabalho-digital" },
+          { label: "App CTPS Digital", url: "https://www.gov.br/pt-br/apps/ctps-digital" },
+        ],
+        helpNote: "A Carteira Digital ajuda a organizar a vida profissional sem depender de papel.",
+        rewardTitle: "Vida laboral organizada",
+        rewardText: "Voce encontrou a porta principal do trabalho digital.",
       },
+    ],
+    branches: [
       {
-        id: 3,
-        title: "Mulheres Mil",
+        id: "work-insurance",
+        tree: "Arvore: Protecao da renda",
+        title: "Seguro-desemprego",
+        description: "Ramo para entender pedido, acompanhamento e documentos basicos quando o emprego formal acaba.",
         icon: "star",
-        lessonTitle: "Programa Mulheres Mil",
-        lessonSubtitle: "Qualificacao com foco em mulheres",
-        lessonPrompt: "Nem todo curso atende a mesma realidade. Aqui a usuaria entende a diferenca.",
-        mockTitle: "Qualificacao Feminina",
-        mockHeading: "Qual programa foi pensado para mulheres em vulnerabilidade?",
-        options: [
-          { label: "Mulheres Mil", description: "Qualificacao e inclusao produtiva", correct: true },
-          { label: "Meu INSS", description: "Previdencia", correct: false },
-          { label: "Saude Facil", description: "Saude local", correct: false },
-        ],
-        tutorText: "Quando existe politica pensada para mulheres, o app precisa deixar isso muito claro.",
-        rewardTitle: "Passo Estrategico",
-        rewardText: "Voce encontrou uma oportunidade focada.",
+        milestones: ["Entender se o caso entra na regra", "Pedir no canal oficial", "Acompanhar o beneficio"],
       },
       {
-        id: 4,
-        title: "Credito e apoio",
+        id: "work-qualifica-goias",
+        tree: "Arvore: Qualificacao",
+        title: "Qualifica Goias",
+        description: "Aprender como escolher curso estadual, ver criterios e acompanhar turmas abertas.",
+        icon: "cap",
+        milestones: ["Escolher curso ou formacao", "Ver criterios e turmas", "Separar documentos para inscricao"],
+      },
+      {
+        id: "work-mulheres-mil",
+        tree: "Arvore: Qualificacao",
+        title: "Mulheres Mil",
+        description: "Aprender quando um programa pensado para mulheres pode ser a melhor porta de qualificacao.",
+        icon: "heart",
+        milestones: ["Entender para quem o programa serve", "Ver oferta e criterios", "Entrar no caminho certo da inscricao"],
+      },
+      {
+        id: "work-goiania-courses",
+        tree: "Arvore: Qualificacao",
+        title: "Centro de Formacao da Mulher",
+        description: "Aprender a usar a porta municipal de cursos para mulheres em Goiania.",
+        icon: "home",
+        milestones: ["Descobrir as turmas abertas", "Separar documentos da inscricao", "Acompanhar a oferta municipal"],
+      },
+      {
+        id: "work-credito-social",
+        tree: "Arvore: Renda e autonomia",
+        title: "Credito Social",
+        description: "Entender quando o apoio para renda entra depois da qualificacao e como esse caminho comeca.",
         icon: "coin",
-        lessonTitle: "Empreender com apoio",
-        lessonSubtitle: "Separar credito, curso e negocio",
-        lessonPrompt: "A usuaria descobre o que pode apoiar renda e empreendedorismo.",
-        mockTitle: "Renda e Negocio",
-        mockHeading: "Qual porta faz mais sentido para apoio financeiro e autonomia?",
-        options: [
-          { label: "Credito Social", description: "Apoio ligado a profissionalizacao", correct: true },
-          { label: "Meu SUS Digital", description: "Saude", correct: false },
-          { label: "Delegacia da Mulher", description: "Protecao", correct: false },
-        ],
-        tutorText: "Credito aparece melhor quando a usuaria entende o contexto: renda, curso e apoio ao negocio.",
-        rewardTitle: "Potencia de Renda",
-        rewardText: "Voce sabe diferenciar apoio e plataforma.",
+        milestones: ["Entender a ligacao com profissionalizacao", "Ver se o programa combina com a necessidade", "Organizar o proximo passo oficial"],
+      },
+      {
+        id: "work-goiasfomento",
+        tree: "Arvore: Renda e autonomia",
+        title: "GoiasFomento para mulheres",
+        description: "Aprender quando o caminho deixa de ser curso e passa a ser credito produtivo para empreender.",
+        icon: "brief",
+        milestones: ["Entender a diferenca entre apoio e credito", "Ver quando a linha faz sentido", "Seguir para a porta oficial do financiamento"],
       },
     ],
   },
@@ -271,75 +359,112 @@ const tracks = [
     steps: [
       {
         id: 1,
-        title: "Meu SUS Digital",
+        title: "Conta Gov.br",
         icon: "heart",
-        lessonTitle: "Abrindo o Meu SUS Digital",
-        lessonSubtitle: "O app certo para saude",
-        lessonPrompt: "A usuaria precisa reconhecer a plataforma principal de saude.",
-        mockTitle: "Saude Digital",
-        mockHeading: "Qual app ajuda mais com servicos de saude?",
+        lessonTitle: "Comecando pelo Gov.br",
+        lessonSubtitle: "A chave para entrar nos servicos digitais de saude",
+        lessonPrompt: "Antes de usar o Meu SUS Digital, a pessoa precisa reconhecer a conta Gov.br como porta oficial de entrada.",
+        mockTitle: "Acesso em Saude",
+        mockHeading: "Qual porta oficial ajuda a entrar nos servicos digitais de saude?",
         options: [
-          { label: "Meu SUS Digital", description: "Plataforma principal de saude", correct: true },
-          { label: "Meu INSS", description: "Previdencia", correct: false },
-          { label: "Carteira de Trabalho", description: "Trabalho", correct: false },
+          { label: "Gov.br", description: "Conta oficial para acesso aos servicos", correct: true },
+          { label: "Link em anuncio", description: "Pode levar para pagina errada", correct: false },
+          { label: "App de mensagens", description: "Nao e a porta oficial", correct: false },
         ],
-        tutorText: "Quando a pergunta e saude, o app certo tem que aparecer primeiro.",
-        rewardTitle: "Saude Ativa",
-        rewardText: "Voce abriu a rota do cuidado.",
+        tutorText: "Acertar a porta de entrada deixa a jornada de saude mais leve e evita confusao com links nao oficiais.",
+        helpPlatform: "Gov.br",
+        helpWhere: "Gov.br",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Abra a pagina ou o aplicativo oficial do Gov.br.",
+          "Crie ou recupere o acesso com CPF e dados pessoais.",
+          "Use essa mesma conta para entrar no Meu SUS Digital e em outros servicos oficiais de saude.",
+        ],
+        helpDocuments: ["CPF", "Celular com internet", "Dados pessoais basicos"],
+        helpSources: [{ label: "Criar conta Gov.br", url: "https://www.gov.br/pt-br/servicos/criar-sua-conta-gov.br" }],
+        helpWarning: "Nao use anuncio ou pagina estranha para entrar em servicos de saude.",
+        helpNote: "Primeiro a pessoa acerta o acesso. Depois fica mais facil usar o restante da trilha.",
+        rewardTitle: "Acesso preparado",
+        rewardText: "Voce abriu a rota digital da saude.",
       },
       {
         id: 2,
-        title: "Teleconsulta",
+        title: "Meu SUS Digital",
         icon: "phone",
-        lessonTitle: "Atendimento digital em Goiania",
-        lessonSubtitle: "Resolver sem andar por varios sites",
-        lessonPrompt: "O territorio local precisa entrar na interface de forma simples.",
-        mockTitle: "Atendimento Local",
-        mockHeading: "Qual caminho local aparece como atendimento digital?",
+        lessonTitle: "Vendo sua saude no celular",
+        lessonSubtitle: "Consultas, vacinas e informacoes basicas em um so lugar",
+        lessonPrompt: "O Meu SUS Digital ajuda a olhar informacoes de saude sem depender de varios sites e papeis.",
+        mockTitle: "Saude no Celular",
+        mockHeading: "Qual aplicativo ajuda a ver vacinas, atendimentos e parte do historico de saude?",
         options: [
-          { label: "Teleconsulta Goiania", description: "Atendimento digital local", correct: true },
-          { label: "Banco do Povo", description: "Nao e saude", correct: false },
-          { label: "Mulheres Mil", description: "Nao e saude", correct: false },
+          { label: "Meu SUS Digital", description: "Plataforma oficial de saude", correct: true },
+          { label: "Meu INSS", description: "E ligado a previdencia", correct: false },
+          { label: "Carteira de Trabalho Digital", description: "E ligada a trabalho", correct: false },
         ],
-        tutorText: "Aqui eu mostro um caminho local, porque a usuaria quer resolver e nao procurar orgao.",
-        rewardTitle: "Territorio Vivo",
-        rewardText: "Voce conectou app e cidade.",
+        tutorText: "Aqui a pessoa aprende a olhar a propria informacao de saude sem medo de apertar no lugar errado.",
+        helpPlatform: "Meu SUS Digital",
+        helpWhere: "Meu SUS Digital + Gov.br",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Entre no Meu SUS Digital com a conta Gov.br.",
+          "Veja vacinas, atendimentos e outras informacoes que o aplicativo mostrar para o seu perfil.",
+          "Use esse acesso como base antes de procurar outros canais de saude.",
+        ],
+        helpDocuments: ["CPF", "Conta Gov.br", "Celular com internet"],
+        helpSources: [{ label: "Meu SUS Digital", url: "https://www.gov.br/pt-br/apps/conecte-sus" }],
+        helpNote: "Essa etapa ensina a consultar informacoes basicas de saude de forma simples.",
+        rewardTitle: "Saude na mao",
+        rewardText: "Voce encontrou a plataforma principal da saude digital.",
       },
+    ],
+    branches: [
       {
-        id: 3,
-        title: "HEMU",
+        id: "health-teleconsulta",
+        tree: "Arvore: Atendimento local",
+        title: "Teleconsulta Goiânia",
+        description: "Ramo para aprender quando o atendimento local resolve e como reduzir idas e vindas para consulta.",
         icon: "cross",
-        lessonTitle: "Referencia em saude da mulher",
-        lessonSubtitle: "Descobrir o servico especializado",
-        lessonPrompt: "Quando o caso e mais especifico, a usuaria precisa de uma referencia clara.",
-        mockTitle: "Saude da Mulher",
-        mockHeading: "Qual servico e referencia importante em Goias?",
-        options: [
-          { label: "HEMU", description: "Referencia em saude da mulher", correct: true },
-          { label: "Ligue 180", description: "Canal de orientacao", correct: false },
-          { label: "Qualifica Goias", description: "Cursos", correct: false },
-        ],
-        tutorText: "Nem toda duvida se resolve no mesmo app. Aqui entra a referencia especializada.",
-        rewardTitle: "Cuidado Direcionado",
-        rewardText: "Mais clareza para casos especificos.",
+        milestones: ["Abrir o canal oficial", "Entender se serve para o caso", "Acompanhar o atendimento local"],
       },
       {
-        id: 4,
-        title: "Sala Lilas",
+        id: "health-saude-facil",
+        tree: "Arvore: Atendimento local",
+        title: "Saude Facil",
+        description: "Aprender o caminho municipal para agilizar agendamento e consulta em Goiania.",
+        icon: "phone",
+        milestones: ["Entender quando usar", "Acompanhar agendamento", "Separar o atendimento local do estadual"],
+      },
+      {
+        id: "health-hemu",
+        tree: "Arvore: Saude da mulher",
+        title: "HEMU",
+        description: "Aprender quando a referencia estadual em saude da mulher e a porta mais adequada.",
         icon: "flower",
-        lessonTitle: "Atendimento humanizado",
-        lessonSubtitle: "Acolhimento em situacoes sensiveis",
-        lessonPrompt: "O app tambem precisa orientar para onde ir em situacoes delicadas.",
-        mockTitle: "Cuidado Sensivel",
-        mockHeading: "Qual espaco e voltado para atendimento humanizado?",
-        options: [
-          { label: "Sala Lilas", description: "Acolhimento humanizado", correct: true },
-          { label: "Carteira de Trabalho", description: "Nao e saude", correct: false },
-          { label: "CadUnico", description: "Nao e saude", correct: false },
-        ],
-        tutorText: "Eu explico a funcao do servico sem expor a usuaria a linguagem pesada.",
-        rewardTitle: "Rota de Acolhimento",
-        rewardText: "Voce encontrou um cuidado mais humano.",
+        milestones: ["Entender quando o HEMU faz sentido", "Separar a rota entre cidade e estado", "Buscar atendimento na referencia certa"],
+      },
+      {
+        id: "health-violencia-sexual",
+        tree: "Arvore: Saude da mulher",
+        title: "Atendimento apos violencia sexual",
+        description: "Aprender a rota de cuidado urgente e humanizado quando ha violencia sexual.",
+        icon: "alert",
+        milestones: ["Buscar atendimento rapido", "Entender o cuidado especializado", "Conectar saude e rede de protecao"],
+      },
+      {
+        id: "health-menstrual",
+        tree: "Arvore: Saude da mulher",
+        title: "Dignidade Menstrual",
+        description: "Ramo para absorventes gratuitos, orientacao e apoio pratico na saude menstrual.",
+        icon: "heart",
+        milestones: ["Ver criterios do programa", "Entender a retirada", "Usar a orientacao oficial"],
+      },
+      {
+        id: "health-companion-right",
+        tree: "Arvore: Direitos no cuidado",
+        title: "Acompanhante na saude",
+        description: "Aprender quando a mulher pode pedir acompanhante em consulta, exame e procedimento.",
+        icon: "clock",
+        milestones: ["Conhecer a regra", "Entender como pedir", "Levar esse direito para a unidade de saude"],
       },
     ],
   },
@@ -382,73 +507,118 @@ const tracks = [
         id: 1,
         title: "Ligue 180",
         icon: "shield",
-        lessonTitle: "Pedir orientacao imediata",
-        lessonSubtitle: "Achar o canal certo sem hesitar",
-        lessonPrompt: "O fluxo de protecao precisa comecar por uma porta clara e reconhecivel.",
-        mockTitle: "Protecao Digital",
-        mockHeading: "Qual canal orienta e encaminha mulheres em situacao de violencia?",
+        lessonTitle: "Pedindo ajuda pelo canal certo",
+        lessonSubtitle: "Quando precisa de orientacao, denuncia e encaminhamento",
+        lessonPrompt: "O Ligue 180 e a porta mais clara para comecar quando a mulher precisa de orientacao ou quer denunciar violencia.",
+        mockTitle: "Ajuda Imediata",
+        mockHeading: "Qual canal orienta, acolhe e encaminha mulheres em situacao de violencia?",
         options: [
           { label: "Ligue 180", description: "Canal nacional de orientacao e encaminhamento", correct: true },
           { label: "Meu INSS", description: "Nao e protecao", correct: false },
           { label: "Qualifica Goias", description: "Nao e protecao", correct: false },
         ],
-        tutorText: "Se a mulher precisa de orientacao imediata, o nome do canal tem que aparecer com muita clareza.",
-        rewardTitle: "Primeira Protecao",
-        rewardText: "Voce encontrou a porta inicial.",
+        tutorText: "Se a mulher precisa de orientacao agora, o nome do canal precisa aparecer com muita clareza e sem complicacao.",
+        helpPlatform: "Ligue 180",
+        helpWhere: "Canal nacional de ajuda",
+        helpTerritory: "Federal",
+        helpSteps: [
+          "Use o Ligue 180 para orientacao, acolhimento e encaminhamento.",
+          "Se houver risco imediato, a prioridade continua sendo a emergencia policial.",
+          "Depois do primeiro contato, siga a rede indicada para o caso.",
+        ],
+        helpDocuments: ["Nenhum documento e necessario para pedir orientacao inicial", "Informacoes basicas do caso se a mulher quiser relatar"],
+        helpSources: [
+          { label: "Ligue 180", url: "https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" },
+        ],
+        helpChannels: [
+          { label: "Ligue 180", url: "https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" },
+          { label: "Emergencia 190", url: "tel:190" },
+        ],
+        helpWarning: "Se houver risco atual, nao espere outras etapas do app para pedir ajuda.",
+        helpNote: "A primeira licao ensina onde ligar quando a mulher nao sabe por onde comecar.",
+        rewardTitle: "Primeira protecao",
+        rewardText: "Voce encontrou a porta inicial da ajuda.",
       },
       {
         id: 2,
-        title: "Mulher Mais Segura",
+        title: "Mulher Segura",
         icon: "alert",
-        lessonTitle: "Ajuda rapida em Goiania",
-        lessonSubtitle: "Conectar o nacional com a rede local",
-        lessonPrompt: "Depois do canal nacional, a usuaria precisa saber qual servico local pode entrar na rota.",
-        mockTitle: "Protecao Local",
-        mockHeading: "Qual servico local aparece como resposta rapida municipal?",
+        lessonTitle: "Usando o celular em emergencia",
+        lessonSubtitle: "Atalho estadual para pedir ajuda rapida",
+        lessonPrompt: "Depois do canal nacional, a mulher pode usar o App Mulher Segura em Goias para comunicar violencia e localizar apoio.",
+        mockTitle: "Ajuda pelo Celular",
+        mockHeading: "Qual aplicativo estadual ajuda a pedir ajuda rapida em Goias?",
         options: [
-          { label: "Mulher Mais Segura", description: "Resposta municipal de protecao", correct: true },
+          { label: "Mulher Segura", description: "App estadual para ajuda e localizacao de apoio", correct: true },
           { label: "Banco do Povo", description: "Nao e protecao", correct: false },
           { label: "Teleconsulta", description: "Nao e a porta principal aqui", correct: false },
         ],
-        tutorText: "A mulher nao deveria adivinhar o orgao. O app precisa dizer isso por ela.",
-        rewardTitle: "Rota Local",
-        rewardText: "Voce conectou a rede da cidade.",
+        tutorText: "A mulher nao deveria adivinhar o nome do orgao. O app precisa mostrar esse atalho de forma direta.",
+        helpPlatform: "App Mulher Segura",
+        helpWhere: "Seguranca Publica de Goias",
+        helpTerritory: "Goias",
+        helpSteps: [
+          "Abra a pagina oficial do App Mulher Segura.",
+          "Use o aplicativo para comunicar violencia, acionar emergencia e localizar delegacias e batalhoes proximos.",
+          "Se o uso do celular aumentar o risco, priorize ligacao ou atendimento presencial seguro.",
+        ],
+        helpDocuments: ["Celular com internet", "Dados solicitados pelo aplicativo quando houver cadastro"],
+        helpSources: [{ label: "App Mulher Segura", url: "https://goias.gov.br/seguranca/app-mulher-segura/" }],
+        helpChannels: [{ label: "Emergencia 190", url: "tel:190" }],
+        helpWarning: "Se o agressor monitora o celular, use esse recurso apenas se for seguro.",
+        helpNote: "A licao ensina uma saida rapida pelo celular, sem obrigar a mulher a decorar orgaos.",
+        rewardTitle: "Atalho salvo",
+        rewardText: "Voce conectou a protecao ao uso real do celular.",
       },
+    ],
+    branches: [
       {
-        id: 3,
-        title: "Casa Abrigo",
+        id: "protection-cora-coralina",
+        tree: "Arvore: Acolhimento",
+        title: "Centro Cora Coralina",
+        description: "Aprender a usar a porta municipal de acolhimento psicologico, social e juridico em Goiania.",
         icon: "home",
-        lessonTitle: "Abrigo urgente",
-        lessonSubtitle: "Saber o que fazer em caso de risco grave",
-        lessonPrompt: "Quando ha risco extremo, a rota precisa ser curta, protegida e objetiva.",
-        mockTitle: "Acolhimento Seguro",
-        mockHeading: "Qual servico faz mais sentido em situacao de risco grave?",
-        options: [
-          { label: "Casa Abrigo Sempre Viva", description: "Acolhimento sigiloso em risco grave", correct: true },
-          { label: "Qualifica Goias", description: "Nao e acolhimento", correct: false },
-          { label: "GoiasFomento", description: "Nao e acolhimento", correct: false },
-        ],
-        tutorText: "Aqui o app precisa ser especialmente claro e rapido. A usuaria nao pode rodar por menus.",
-        rewardTitle: "Abrigo Encontrado",
-        rewardText: "Voce destravou uma rota critica.",
+        milestones: ["Entender para que o centro serve", "Usar acolhimento sem juridiques", "Ligar a rede de apoio ao caso"],
       },
       {
-        id: 4,
-        title: "Defensoria",
+        id: "protection-crei",
+        tree: "Arvore: Acolhimento",
+        title: "CREI",
+        description: "Aprender a diferenciar a referencia estadual de acolhimento e igualdade da porta municipal.",
+        icon: "heart",
+        milestones: ["Descobrir quando o CREI ajuda", "Entender a referencia estadual", "Conectar com a rede local quando preciso"],
+      },
+      {
+        id: "protection-deam",
+        tree: "Arvore: Protecao formal",
+        title: "Delegacia Especializada",
+        description: "Aprender o caminho policial especializado quando a situacao pede registro e protecao formal.",
         icon: "scale",
-        lessonTitle: "Ajuda juridica",
-        lessonSubtitle: "Explicar quem ajuda sem juridiques",
-        lessonPrompt: "A mulher pode precisar de defesa e orientacao sem saber o nome do orgao.",
-        mockTitle: "Direitos e Protecao",
-        mockHeading: "Qual porta ajuda com orientacao juridica e defesa de direitos?",
-        options: [
-          { label: "Defensoria Publica de Goias", description: "Assistencia juridica e defesa de direitos", correct: true },
-          { label: "Meu SUS Digital", description: "Saude", correct: false },
-          { label: "Carteira Digital", description: "Trabalho", correct: false },
-        ],
-        tutorText: "Eu traduzo o nome do servico para uma necessidade real: ajuda juridica e defesa.",
-        rewardTitle: "Direito Ativado",
-        rewardText: "Voce ja sabe a quem recorrer.",
+        milestones: ["Encontrar a unidade certa", "Entender o registro", "Ligar a delegacia a outros passos da rede"],
+      },
+      {
+        id: "protection-measure",
+        tree: "Arvore: Protecao formal",
+        title: "Medida protetiva",
+        description: "Aprender por onde o pedido comeca e como a rede juridica entra nesse caminho.",
+        icon: "shield",
+        milestones: ["Entender quando faz sentido pedir", "Organizar o caminho com a rede", "Conectar delegacia, justica e defesa"],
+      },
+      {
+        id: "protection-defensoria",
+        tree: "Arvore: Justica e defesa",
+        title: "Defensoria e plantao",
+        description: "Aprender quando a orientacao juridica gratuita e o proximo passo mais importante.",
+        icon: "scale",
+        milestones: ["Descobrir quando buscar defesa juridica", "Entender o papel do plantao", "Seguir sem precisar falar juridiquês"],
+      },
+      {
+        id: "protection-shelter",
+        tree: "Arvore: Risco alto",
+        title: "Casa Abrigo Sempre Viva",
+        description: "Aprender quando a situacao entra em risco alto e o abrigo sigiloso passa a fazer parte da rota.",
+        icon: "alert",
+        milestones: ["Reconhecer risco alto", "Usar emergencia e rede oficial", "Entender quando o abrigo entra na rota"],
       },
     ],
   },
@@ -499,75 +669,119 @@ const tracks = [
     steps: [
       {
         id: 1,
-        title: "Violencia psicologica",
+        title: "Maria da Penha",
         icon: "mind",
-        lessonTitle: "Violencia psicologica",
-        lessonSubtitle: "Reconhecer o direito antes de buscar ajuda",
-        lessonPrompt: "Nem toda violencia deixa marca fisica. O app traduz a lei em linguagem simples.",
-        mockTitle: "Direitos Femininos",
+        lessonTitle: "Entendendo a Lei Maria da Penha",
+        lessonSubtitle: "O direito mais conhecido de protecao contra violencia domestica",
+        lessonPrompt: "A Lei Maria da Penha protege a mulher em situacoes de violencia domestica e familiar e liga a pessoa a uma rede de ajuda.",
+        mockTitle: "Protecao e Direito",
+        mockHeading: "Qual lei protege contra violencia domestica e familiar?",
+        options: [
+          { label: "Lei Maria da Penha", description: "Protege contra violencia domestica e familiar", correct: true },
+          { label: "Carteira de Trabalho Digital", description: "E um servico de trabalho", correct: false },
+          { label: "Meu SUS Digital", description: "E um servico de saude", correct: false },
+        ],
+        tutorText: "O app traduz a lei em linguagem simples: quando ha violencia em casa ou na familia, existe direito a protecao.",
+        helpPlatform: "Lei Maria da Penha + rede de protecao",
+        helpWhere: "Ligue 180 + delegacia especializada + rede local",
+        helpTerritory: "Federal",
+        helpLaw: "Lei 11.340/2006",
+        helpSteps: [
+          "Entenda que a Lei Maria da Penha protege em casos de violencia domestica e familiar.",
+          "A mulher nao precisa saber falar juridiquês para pedir ajuda.",
+          "O primeiro passo pode ser o Ligue 180, a delegacia especializada ou outra porta segura da rede.",
+        ],
+        helpDocuments: ["Documento pessoal quando houver atendimento", "Registros apenas se existirem e se for seguro levar"],
+        helpSources: [
+          { label: "Lei Maria da Penha", url: "https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2006/Lei/L11340.htm" },
+          { label: "Ligue 180", url: "https://www.gov.br/mulheres/pt-br/ligue180" },
+        ],
+        helpNote: "A licao mostra que direito e protecao comecam por uma informacao clara, nao por linguagem dificil.",
+        rewardTitle: "Direito reconhecido",
+        rewardText: "Voce identificou a base mais conhecida de protecao.",
+      },
+      {
+        id: 2,
+        title: "Violencia psicologica",
+        icon: "equal",
+        lessonTitle: "Violencia psicologica tambem conta",
+        lessonSubtitle: "Nem toda violencia deixa marca no corpo",
+        lessonPrompt: "A lei reconhece violencia psicologica contra a mulher. O app ajuda a nomear isso sem juridiques.",
+        mockTitle: "Nomeando o que acontece",
         mockHeading: "Qual afirmacao esta correta?",
         options: [
           { label: "Violencia psicologica tambem e violencia", description: "A lei reconhece esse dano", correct: true },
           { label: "So agressao fisica conta", description: "Isso esta errado", correct: false },
-          { label: "So vale com testemunha", description: "Isso esta errado", correct: false },
+          { label: "So vale se houver testemunha", description: "Isso esta errado", correct: false },
         ],
-        tutorText: "Aqui o app ajuda a nomear o que a mulher vive, sem exigir linguagem juridica.",
-        rewardTitle: "Nomeando o Direito",
-        rewardText: "Voce reconheceu um direito importante.",
+        tutorText: "Quando a mulher consegue nomear o que vive, fica mais facil pedir ajuda e nao minimizar a propria dor.",
+        helpPlatform: "Lei 14.188/2021 + rede de protecao",
+        helpWhere: "Ligue 180 + acolhimento psicossocial + Defensoria quando necessario",
+        helpTerritory: "Federal",
+        helpLaw: "Lei 14.188/2021",
+        helpSteps: [
+          "Entenda que violencia contra a mulher nao e so agressao fisica.",
+          "Se a mulher esta sofrendo humilhacao, ameaca, controle e dano emocional, isso tambem merece atencao.",
+          "Use a rede oficial para orientacao, acolhimento e proximo passo.",
+        ],
+        helpDocuments: ["Registros, mensagens e provas apenas se existirem", "Documento pessoal quando houver atendimento"],
+        helpSources: [
+          { label: "Lei 14.188/2021", url: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14188.htm" },
+          { label: "Ligue 180", url: "https://www.gov.br/mulheres/pt-br/ligue180" },
+        ],
+        helpNote: "A segunda licao tira a violencia psicologica da invisibilidade e transforma isso em linguagem simples.",
+        rewardTitle: "Violencia nomeada",
+        rewardText: "Voce reconheceu um direito importante sem precisar de juridiques.",
       },
+    ],
+    branches: [
       {
-        id: 2,
+        id: "rights-equal-pay",
+        tree: "Arvore: Trabalho",
         title: "Igualdade salarial",
-        icon: "equal",
-        lessonTitle: "Igualdade salarial",
-        lessonSubtitle: "Ligar direito a uma plataforma util",
-        lessonPrompt: "O produto nao para na explicacao: ele aponta por onde comecar.",
-        mockTitle: "Direitos no Trabalho",
-        mockHeading: "Se a usuaria quer comecar pela vida profissional, qual caminho ajuda mais?",
-        options: [
-          { label: "Carteira de Trabalho Digital", description: "Mais proxima do universo de trabalho", correct: true },
-          { label: "Ligue 180", description: "Mais ligada a protecao", correct: false },
-          { label: "HEMU", description: "Mais ligada a saude", correct: false },
-        ],
-        tutorText: "O direito ganha forca quando a mulher ve qual porta pratica pode abrir primeiro.",
-        rewardTitle: "Justica no Trabalho",
-        rewardText: "Voce aproximou direito e acao.",
-      },
-      {
-        id: 3,
-        title: "Violencia politica",
+        description: "Ramo para salario justo, registros de trabalho e orientacao pratica no mundo do emprego.",
         icon: "megaphone",
-        lessonTitle: "Violencia politica contra a mulher",
-        lessonSubtitle: "Entender que esse direito existe",
-        lessonPrompt: "Participacao politica tambem precisa de protecao e linguagem simples.",
-        mockTitle: "Participacao e Protecao",
-        mockHeading: "Qual tema trata da protecao contra ataques e intimidacao na vida politica?",
-        options: [
-          { label: "Violencia politica contra a mulher", description: "Protege participacao sem intimidacao", correct: true },
-          { label: "Dignidade menstrual", description: "Outro direito", correct: false },
-          { label: "Credito Social", description: "Outro programa", correct: false },
-        ],
-        tutorText: "Aqui a usuaria entende que direitos femininos tambem passam pela vida publica e politica.",
-        rewardTitle: "Voz Protegida",
-        rewardText: "Mais uma camada de direitos ativada.",
+        milestones: ["Entender a regra", "Olhar a vida profissional", "Buscar a orientacao oficial"],
       },
       {
-        id: 4,
-        title: "Plano de cuidados",
+        id: "rights-health-companion",
+        tree: "Arvore: Saude",
+        title: "Acompanhante na saude",
+        description: "Ramo para consultas, exames e procedimentos em que a mulher pode pedir acompanhamento.",
         icon: "clock",
-        lessonTitle: "Tempo e cuidado",
-        lessonSubtitle: "Nomear uma barreira invisivel",
-        lessonPrompt: "Sobrecarga de cuidado tambem afeta estudo, renda e acesso digital.",
-        mockTitle: "Cuidado e Vida Real",
-        mockHeading: "Qual tema reconhece o peso do cuidado na vida das mulheres?",
-        options: [
-          { label: "Plano Nacional de Cuidados", description: "Reconhece o cuidado como tema central", correct: true },
-          { label: "Meu INSS", description: "Nao e esse tema", correct: false },
-          { label: "Sala Lilas", description: "Nao e esse tema", correct: false },
-        ],
-        tutorText: "Quando o app nomeia a sobrecarga, ele ajuda a mulher a pedir apoio com mais clareza.",
-        rewardTitle: "Tempo Reconhecido",
-        rewardText: "Voce enxergou uma barreira real.",
+        milestones: ["Conhecer a regra", "Saber como pedir", "Usar o direito na unidade de saude"],
+      },
+      {
+        id: "rights-importunacao",
+        tree: "Arvore: Seguranca e espaco publico",
+        title: "Importunacao sexual",
+        description: "Aprender a reconhecer o crime e entender por onde a resposta pode comecar.",
+        icon: "shield",
+        milestones: ["Reconhecer o que aconteceu", "Buscar acolhimento", "Entrar na rota de denuncia se fizer sentido"],
+      },
+      {
+        id: "rights-nao-e-nao",
+        tree: "Arvore: Seguranca e espaco publico",
+        title: "Protocolo Nao e Nao",
+        description: "Aprender a resposta pratica esperada em bares, festas, eventos e locais de lazer.",
+        icon: "flower",
+        milestones: ["Entender o protocolo", "Reconhecer sinais de risco", "Saber como pedir acolhimento no local"],
+      },
+      {
+        id: "rights-politics",
+        tree: "Arvore: Participacao publica",
+        title: "Violencia politica contra a mulher",
+        description: "Aprender quando intimidacao e ataque na vida publica tambem sao violencia de genero.",
+        icon: "megaphone",
+        milestones: ["Nomear a violencia politica", "Guardar registros quando existirem", "Buscar orientacao institucional"],
+      },
+      {
+        id: "rights-housing",
+        tree: "Arvore: Direitos locais",
+        title: "Moradia prioritaria em Goiania",
+        description: "Aprender o direito local de prioridade habitacional em situacoes especificas de violencia.",
+        icon: "home",
+        milestones: ["Entender a regra municipal", "Descobrir quando a prioridade pode valer", "Ligar o direito aos programas habitacionais"],
       },
     ],
   },
@@ -2207,7 +2421,7 @@ const resourceDirectoryCatalog = Object.fromEntries(
 );
 
 const initialProgress = {
-  benefits: 1,
+  benefits: 0,
   work: 0,
   health: 0,
   protection: 0,
@@ -2215,7 +2429,7 @@ const initialProgress = {
 };
 
 const initialFocus = {
-  benefits: 1,
+  benefits: 0,
   work: 0,
   health: 0,
   protection: 0,
@@ -2225,11 +2439,18 @@ const initialFocus = {
 const initialAssistant = [
   {
     role: "assistant",
-    text: "Oi, eu sou a Lia. Me diga o que voce quer resolver e eu respondo de forma simples, com a plataforma ou servico mais rapido para comecar.",
+    text: "Oi, eu sou a LIA. Minha versao com RAG especialista em direitos das mulheres e conexao com API sera implementada em breve. Por enquanto, voce ja pode testar o envio de mensagens por aqui.",
   },
 ];
 
-const APP_STATE_STORAGE_KEY = "missao-cidada-state-v2";
+const initialProfile = {
+  id: "usuario-exemplo-local",
+  name: "Usuaria Exemplo",
+  subtitle: "Conta local deste celular",
+  roleLabel: "Exploradora digital em teste",
+};
+
+const APP_STATE_STORAGE_KEY = "missao-cidada-state-v5";
 const LARGE_TEXT_STORAGE_KEY = "missao-cidada-large-text";
 const HIGH_CONTRAST_STORAGE_KEY = "missao-cidada-high-contrast";
 const LAST_REVIEWED_AT = "28/03/2026";
@@ -2640,6 +2861,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState(persistedState?.activeTab || "trail");
   const [activeServiceId, setActiveServiceId] = useState(persistedState?.activeServiceId || "benefits");
+  const [profile] = useState(persistedState?.profile || initialProfile);
   const [progressMap, setProgressMap] = useState(persistedState?.progressMap || initialProgress);
   const [focusMap, setFocusMap] = useState(persistedState?.focusMap || initialFocus);
   const [trailMode, setTrailMode] = useState("map");
@@ -2649,9 +2871,9 @@ export default function App() {
   const [assistantMessages, setAssistantMessages] = useState(initialAssistant);
   const [searchValue, setSearchValue] = useState("");
   const [toast, setToast] = useState("");
-  const [xp, setXp] = useState(typeof persistedState?.xp === "number" ? persistedState.xp : 240);
-  const [level, setLevel] = useState(typeof persistedState?.level === "number" ? persistedState.level : 5);
-  const [badgeCount, setBadgeCount] = useState(typeof persistedState?.badgeCount === "number" ? persistedState.badgeCount : 1);
+  const [xp, setXp] = useState(typeof persistedState?.xp === "number" ? persistedState.xp : 0);
+  const [level, setLevel] = useState(typeof persistedState?.level === "number" ? persistedState.level : 1);
+  const [badgeCount, setBadgeCount] = useState(typeof persistedState?.badgeCount === "number" ? persistedState.badgeCount : 0);
   const [celebration, setCelebration] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailPanel, setDetailPanel] = useState(null);
@@ -2667,6 +2889,7 @@ export default function App() {
   });
 
   const assistantMessagesRef = useRef(null);
+  const screenScrollRef = useRef(null);
 
   const activeTrack = appTracks.find((track) => track.id === activeServiceId) || appTracks[0];
   const currentProgress = progressMap[activeServiceId];
@@ -2692,6 +2915,11 @@ export default function App() {
     });
   }, [activeServiceId, searchValue]);
 
+  const themeAnswers = useMemo(
+    () => quickAnswersCatalog.filter((answer) => answer.serviceId === activeServiceId),
+    [activeServiceId]
+  );
+
   const featuredAnswers = useMemo(() => {
     const ids = featuredAnswerIdsByTrack[activeServiceId] || [];
     const answerById = new Map(quickAnswersCatalog.map((answer) => [answer.id, answer]));
@@ -2700,24 +2928,6 @@ export default function App() {
     if (curated.length) return curated;
     return quickAnswersCatalog.filter((answer) => answer.serviceId === activeServiceId).slice(0, 3);
   }, [activeServiceId]);
-
-  const popularAnswersByTrack = useMemo(() => {
-    const answerById = new Map(quickAnswersCatalog.map((answer) => [answer.id, answer]));
-
-    return appTracks.map((track) => {
-      const ids = featuredAnswerIdsByTrack[track.id] || [];
-      const curated = ids.map((id) => answerById.get(id)).filter(Boolean);
-      const answers = curated.length
-        ? curated.slice(0, 2)
-        : quickAnswersCatalog.filter((answer) => answer.serviceId === track.id).slice(0, 2);
-
-      return {
-        trackId: track.id,
-        label: track.label,
-        answers,
-      };
-    });
-  }, []);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -2729,13 +2939,14 @@ export default function App() {
     saveStoredAppState({
       activeTab,
       activeServiceId,
+      profile,
       progressMap,
       focusMap,
       xp,
       level,
       badgeCount,
     });
-  }, [activeTab, activeServiceId, progressMap, focusMap, xp, level, badgeCount]);
+  }, [activeTab, activeServiceId, profile, progressMap, focusMap, xp, level, badgeCount]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -2775,6 +2986,29 @@ export default function App() {
     return "locked";
   }
 
+  function scrollToHomeSection(sectionId) {
+    if (typeof window === "undefined") return;
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const container = screenScrollRef.current;
+        const target = document.getElementById(sectionId);
+
+        if (!container || !target) return;
+
+        const targetTop =
+          target.getBoundingClientRect().top -
+          container.getBoundingClientRect().top +
+          container.scrollTop;
+
+        container.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: "smooth",
+        });
+      });
+    });
+  }
+
   function switchService(serviceId) {
     setActiveServiceId(serviceId);
     setTrailMode("map");
@@ -2782,6 +3016,66 @@ export default function App() {
     setSelectedChoice(null);
     setDetailPanel(null);
     setMenuOpen(false);
+  }
+
+  function submitHomeSearch() {
+    const normalized = searchValue.trim().toLowerCase();
+
+    if (!normalized) {
+      setToast("Digite algo ou escolha um tema abaixo.");
+      scrollToHomeSection("home-themes");
+      return;
+    }
+
+    const directTrack = appTracks.find((track) => {
+      const haystack = `${track.label} ${track.id} ${track.suggestions.join(" ")}`.toLowerCase();
+      return haystack.includes(normalized);
+    });
+
+    const matches = quickAnswersCatalog
+      .map((answer) => {
+        const haystack = `${answer.title} ${answer.simple} ${answer.platform} ${answer.where} ${answer.keywords.join(" ")}`.toLowerCase();
+        const tokens = normalized.split(/\s+/).filter(Boolean);
+        const score = (haystack.includes(normalized) ? 4 : 0) + tokens.filter((token) => haystack.includes(token)).length;
+
+        if (!score) return null;
+
+        return { answer, score };
+      })
+      .filter(Boolean)
+      .sort((left, right) => right.score - left.score);
+
+    const targetServiceId = directTrack?.id || matches[0]?.answer.serviceId;
+
+    if (!targetServiceId) {
+      setToast("Nao encontrei um tema claro. Tente outra palavra.");
+      scrollToHomeSection("home-results");
+      return;
+    }
+
+    setActiveServiceId(targetServiceId);
+    setActiveTab("home");
+    setTrailMode("map");
+    setSelectedChoice(null);
+    setDetailPanel(null);
+    setMenuOpen(false);
+    setAssistantOpen(false);
+
+    const targetTrack = appTracks.find((track) => track.id === targetServiceId);
+
+    setToast(
+      matches.length
+        ? `${Math.min(matches.length, 9)} resultado(s) encontrados em ${targetTrack?.label || "um tema"}.`
+        : `Tema ${targetTrack?.label || "selecionado"} aberto.`
+    );
+
+    scrollToHomeSection("home-results");
+  }
+
+  function clearHomeSearch() {
+    setSearchValue("");
+    setToast("Busca limpa.");
+    scrollToHomeSection("home-themes");
   }
 
   function openStep(stepIndex) {
@@ -2892,7 +3186,7 @@ export default function App() {
   function openTrack(serviceId = activeServiceId) {
     setActiveServiceId(serviceId);
     setActiveTab("trail");
-    setTrailMode("map");
+    setTrailMode(progressMap[serviceId] < appTracks.find((track) => track.id === serviceId)?.steps.length ? "lesson" : "map");
     setAssistantOpen(false);
     closeSheets();
   }
@@ -2931,6 +3225,18 @@ export default function App() {
   function buildGuidePanel(answer) {
     const details = answerDetailsCatalog[answer.id] || {};
     const meta = answerGuideMeta[answer.id] || {};
+    const inferredTerritory = inferTerritory(
+      answer.title,
+      answer.platform,
+      answer.where,
+      details.platform,
+      details.where,
+      details.territory,
+      meta.platform,
+      meta.territory,
+      ...(details.sources || []).flatMap((source) => [source.label, source.url]),
+      ...(meta.sources || []).flatMap((source) => [source.label, source.url])
+    );
 
     return {
       kind: "guide",
@@ -2943,7 +3249,7 @@ export default function App() {
       documents: details.documents || ["CPF", "Documento pessoal", "Informacoes basicas"],
       sources: details.sources || [],
       channels: meta.channels || details.channels || [],
-      territory: meta.territory || details.territory || answer.territory || "",
+      territory: meta.territory || details.territory || answer.territory || inferredTerritory,
       law: meta.law || details.law || answer.law || "",
       warning: meta.warning || details.warning || "",
       note: meta.note || details.note || "",
@@ -2951,15 +3257,41 @@ export default function App() {
     };
   }
 
-  function openAnswerGuide(answer) {
-    setDetailPanel(buildGuidePanel(answer));
-    setAssistantOpen(false);
-    setCertificateOpen(false);
-    setMenuOpen(false);
+  function inferTerritory(...values) {
+    const normalized = values
+      .flat()
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    if (!normalized) return "";
+    if (normalized.includes("goiania")) return "Goiania";
+    if (normalized.includes("goias")) return "Goias";
+    if (normalized.includes("municipal") || normalized.includes("local")) return "Goiania e rede local";
+    if (
+      normalized.includes("federal") ||
+      normalized.includes("gov.br") ||
+      normalized.includes("ministerio") ||
+      normalized.includes("ministerio") ||
+      normalized.includes("meu inss") ||
+      normalized.includes("inss")
+    ) {
+      return "Federal";
+    }
+
+    return "";
   }
 
-  function openResourceGuide(resource) {
-    setDetailPanel({
+  function buildResourcePanel(resource) {
+    const inferredTerritory = inferTerritory(
+      resource.title,
+      resource.platform,
+      resource.where,
+      resource.territory,
+      ...(resource.sources || []).flatMap((source) => [source.label, source.url])
+    );
+
+    return {
       kind: "resource",
       title: resource.title,
       subtitle: resource.subtitle,
@@ -2970,21 +3302,29 @@ export default function App() {
       documents: resource.documents,
       sources: resource.sources || [],
       channels: resource.channels || [],
-      territory: resource.territory || "",
+      territory: resource.territory || inferredTerritory,
       law: resource.law || "",
       warning: resource.warning || "",
       note: resource.note || "",
       checkedAt: LAST_REVIEWED_AT,
-    });
-    setAssistantOpen(false);
-    setCertificateOpen(false);
-    setMenuOpen(false);
+    };
   }
 
-  function openRightGuide(right) {
+  function buildRightPanel(right) {
     const details = rightGuideDetails[right.title] || {};
+    const inferredTerritory = inferTerritory(
+      right.title,
+      right.where,
+      right.platform,
+      right.territory,
+      details.platform,
+      details.where,
+      details.territory,
+      ...(details.sources || []).flatMap((source) => [source.label, source.url]),
+      ...(right.sources || []).flatMap((source) => [source.label, source.url])
+    );
 
-    setDetailPanel({
+    return {
       kind: "right",
       title: right.title,
       subtitle: right.simple,
@@ -2996,16 +3336,69 @@ export default function App() {
         "Veja a porta de entrada mais provavel para comecar.",
         "Use a rede oficial para apoio, orientacao ou continuidade.",
       ],
-      documents: details.documents ||
+      documents:
+        details.documents ||
         right.documents || ["Documento pessoal quando o atendimento pedir", "Registros ou comprovantes apenas se a mulher tiver"],
       sources: details.sources || right.sources || activeResources.slice(0, 2).flatMap((resource) => resource.sources || []),
       channels: details.channels || right.channels || [],
-      territory: details.territory || right.territory || "",
+      territory: details.territory || right.territory || inferredTerritory,
       law: details.law || right.law || "",
       warning: details.warning || right.warning || "",
       note: details.note || right.note || "O objetivo do app e transformar direito em proxima acao clara.",
       checkedAt: LAST_REVIEWED_AT,
-    });
+    };
+  }
+
+  function buildLessonHelpPanel(step) {
+    return {
+      kind: "lesson",
+      title: step.lessonTitle,
+      subtitle: step.helpSubtitle || step.lessonSubtitle || "Como essa licao ajuda na vida real",
+      platform: step.helpPlatform || step.mockTitle,
+      where: step.helpWhere || activeTrack.badgeLabel,
+      serviceId: activeServiceId,
+      territory: step.helpTerritory || "",
+      law: step.helpLaw || "",
+      steps: step.helpSteps || [
+        step.lessonPrompt,
+        "A usuaria testa escolhas em um ambiente seguro antes de ir para a plataforma oficial.",
+        "A trilha reduz medo de errar e acelera o acesso ao servico real.",
+      ],
+      documents: step.helpDocuments || ["Celular com internet", "CPF quando o servico pedir", "Conta Gov.br quando a jornada exigir"],
+      sources: step.helpSources || activeResources.slice(0, 2).flatMap((resource) => resource.sources || []),
+      channels: step.helpChannels || [],
+      warning: step.helpWarning || "",
+      note: step.helpNote || "As microlicoes foram pensadas para durar poucos minutos e ensinar uma tarefa de verdade.",
+      checkedAt: LAST_REVIEWED_AT,
+    };
+  }
+
+  function getThemeScope(territory = "") {
+    const normalized = territory.toLowerCase();
+    return normalized.includes("goiania") ||
+      normalized.includes("goias") ||
+      normalized.includes("municipal") ||
+      normalized.includes("local")
+      ? "regional"
+      : "federal";
+  }
+
+  function openAnswerGuide(answer) {
+    setDetailPanel(buildGuidePanel(answer));
+    setAssistantOpen(false);
+    setCertificateOpen(false);
+    setMenuOpen(false);
+  }
+
+  function openResourceGuide(resource) {
+    setDetailPanel(buildResourcePanel(resource));
+    setAssistantOpen(false);
+    setCertificateOpen(false);
+    setMenuOpen(false);
+  }
+
+  function openRightGuide(right) {
+    setDetailPanel(buildRightPanel(right));
     setAssistantOpen(false);
     setCertificateOpen(false);
     setMenuOpen(false);
@@ -3014,22 +3407,7 @@ export default function App() {
   function openLessonHelp() {
     if (!focusedStep) return;
 
-    setDetailPanel({
-      kind: "lesson",
-      title: focusedStep.lessonTitle,
-      subtitle: "Como essa simulacao ajuda a usuaria na vida real",
-      platform: focusedStep.mockTitle,
-      where: activeTrack.badgeLabel,
-      serviceId: activeServiceId,
-      steps: [
-        focusedStep.lessonPrompt,
-        "A usuaria testa escolhas em um ambiente seguro antes de ir para a plataforma oficial.",
-        "A trilha reduz medo de errar e acelera o acesso ao servico real.",
-      ],
-      documents: ["Celular com internet", "CPF quando o servico pedir", "Conta Gov.br quando a jornada exigir"],
-      sources: activeResources.slice(0, 2).flatMap((resource) => resource.sources || []),
-      note: "As microlicoes foram pensadas para durar poucos minutos e ensinar uma tarefa de verdade.",
-    });
+    setDetailPanel(buildLessonHelpPanel(focusedStep));
     setMenuOpen(false);
     setAssistantOpen(false);
     setCertificateOpen(false);
@@ -3046,6 +3424,65 @@ export default function App() {
     setMenuOpen(false);
     setAssistantOpen(false);
     setCertificateOpen(false);
+  }
+
+  function openThemePanel() {
+    const allThemeEntries = [
+      ...themeAnswers.map((answer) => {
+        const detailPanel = buildGuidePanel(answer);
+        return {
+          ...detailPanel,
+          detailPanel,
+          entryId: answer.id,
+          entryKind: "guide",
+          entryTypeLabel: "Beneficio e ajuda",
+          actionLabel: "Ver orientacao completa",
+        };
+      }),
+      ...activeResources.map((resource) => {
+        const detailPanel = buildResourcePanel(resource);
+        return {
+          ...detailPanel,
+          detailPanel,
+          entryId: resource.id,
+          entryKind: "resource",
+          entryTypeLabel: "Servico",
+          actionLabel: "Ver orientacao completa",
+        };
+      }),
+      ...activeTrack.rights.map((right) => {
+        const detailPanel = buildRightPanel(right);
+        return {
+          ...detailPanel,
+          detailPanel,
+          entryId: right.title,
+          entryKind: "right",
+          entryTypeLabel: "Direito",
+          actionLabel: "Ver orientacao completa",
+        };
+      }),
+    ].sort((left, right) => {
+      const order = { resource: 0, guide: 1, right: 2 };
+      const kindDiff = (order[left.entryKind] ?? 9) - (order[right.entryKind] ?? 9);
+      if (kindDiff !== 0) return kindDiff;
+      return left.title.localeCompare(right.title, "pt-BR");
+    });
+
+    setDetailPanel({
+      kind: "theme",
+      title: activeTrack.label,
+      subtitle: `Todos os beneficios, servicos e direitos do tema ${activeTrack.label.toLowerCase()}, organizados primeiro pelo que e regional e depois pelo que e federal.`,
+      serviceId: activeServiceId,
+      groupedEntries: {
+        regional: allThemeEntries.filter((entry) => getThemeScope(entry.territory) === "regional"),
+        federal: allThemeEntries.filter((entry) => getThemeScope(entry.territory) === "federal"),
+      },
+      checkedAt: LAST_REVIEWED_AT,
+      note: "A ordem prioriza Goiânia, Goiás e rede local quando existir, depois os caminhos federais e nacionais.",
+    });
+    setAssistantOpen(false);
+    setCertificateOpen(false);
+    setMenuOpen(false);
   }
 
   function openAboutPanel() {
@@ -3113,15 +3550,25 @@ export default function App() {
     setAssistantMessages(initialAssistant);
     setAssistantInput("");
     setSearchValue("");
-    setXp(240);
-    setLevel(5);
-    setBadgeCount(1);
+    setXp(0);
+    setLevel(1);
+    setBadgeCount(0);
     setCelebration(null);
     setMenuOpen(false);
     setDetailPanel(null);
     setCertificateOpen(false);
     setAssistantOpen(false);
-    setToast("Demo reiniciada para nova apresentacao.");
+    saveStoredAppState({
+      activeTab: "trail",
+      activeServiceId: "benefits",
+      profile: initialProfile,
+      progressMap: initialProgress,
+      focusMap: initialFocus,
+      xp: 0,
+      level: 1,
+      badgeCount: 0,
+    });
+    setToast("Conta local reiniciada para um novo teste.");
   }
 
   function enableSafeMode() {
@@ -3144,44 +3591,14 @@ export default function App() {
     setAssistantMessages((current) => [...current, { role, text }]);
   }
 
-  function buildAnswerReply(answer) {
-    return `${answer.title}. Plataforma: ${answer.platform}. Onde procurar: ${answer.where}.`;
-  }
-
   function askLia(text) {
     pushAssistant("user", text);
     setAssistantOpen(true);
 
-    const normalized = text.toLowerCase();
-    const answer = quickAnswersCatalog.find((item) =>
-      item.keywords.some((keyword) => normalized.includes(keyword))
-    );
-
     window.setTimeout(() => {
-      if (answer) {
-        pushAssistant("assistant", buildAnswerReply(answer));
-        return;
-      }
-
-      if (normalized.includes("maria da penha")) {
-        pushAssistant(
-          "assistant",
-          "A Maria da Penha protege contra violencia domestica e familiar. A porta mais rapida para comecar costuma ser o Ligue 180, junto da rede local de protecao."
-        );
-        return;
-      }
-
-      if (normalized.includes("igualdade salarial")) {
-        pushAssistant(
-          "assistant",
-          "Igualdade salarial e um direito. Para comecar na pratica, eu levaria a usuaria para o universo de trabalho, com Carteira de Trabalho Digital e orientacao trabalhista."
-        );
-        return;
-      }
-
       pushAssistant(
         "assistant",
-        "Tente me dizer o que voce quer resolver, por exemplo: absorventes gratuitos, medida protetiva, curso, emprego, saude ou abrigo."
+        `Recebi sua mensagem${text ? ` sobre "${text}".` : "."} A LIA com RAG especialista em direitos das mulheres, busca em fontes confiaveis e conexao com API sera implementada em breve. Nesta versao, o campo de envio ja esta pronto para a futura integracao.`
       );
     }, 220);
   }
@@ -3230,65 +3647,65 @@ export default function App() {
             ) : (
               <>
                 <div className="screen-root">
-                    <div className="screen-scroll" id="main-content" tabIndex={-1}>
-                      <div className="screen-content screen-enter" key={screenKey}>
-                        <Header
-                          onOpenAssistant={() => setAssistantOpen(true)}
-                          onOpenMenu={() => {
-                            setMenuOpen(true);
-                            setAssistantOpen(false);
-                          }}
+                  <div className="screen-scroll" id="main-content" ref={screenScrollRef} tabIndex={-1}>
+                    <Header
+                      onOpenAssistant={() => setAssistantOpen(true)}
+                      onOpenMenu={() => {
+                        setMenuOpen(true);
+                        setAssistantOpen(false);
+                      }}
+                    />
+
+                    <div className="screen-content screen-enter" key={screenKey}>
+                      {activeTab === "trail" && trailMode === "map" ? (
+                        <ServiceChips
+                          tracks={appTracks}
+                          activeServiceId={activeServiceId}
+                          onSelect={switchService}
                         />
+                      ) : null}
 
-                        {activeTab === "trail" && trailMode === "map" ? (
-                          <ServiceChips
-                            tracks={appTracks}
-                            activeServiceId={activeServiceId}
-                            onSelect={switchService}
-                          />
-                        ) : null}
-
-                        {activeTab === "home" ? (
+                      {activeTab === "home" ? (
                         <HomeScreen
                           track={activeTrack}
                           tracks={appTracks}
                           activeServiceId={activeServiceId}
                           featuredAnswers={featuredAnswers}
-                          popularAnswersByTrack={popularAnswersByTrack}
                           searchValue={searchValue}
                           onSearchChange={setSearchValue}
+                          onSubmitSearch={submitHomeSearch}
+                          onClearSearch={clearHomeSearch}
                           answers={filteredAnswers}
-                            resources={activeResources}
-                            onAskLia={askLia}
-                            onSwitchService={switchService}
-                            onOpenTrack={openTrack}
-                            onOpenAnswerGuide={openAnswerGuide}
-                            onOpenResourceGuide={openResourceGuide}
-                            onOpenRightGuide={openRightGuide}
-                            onEnableSafeMode={enableSafeMode}
+                          onAskLia={askLia}
+                          onSwitchService={switchService}
+                          onOpenTrack={openTrack}
+                          onOpenThemePanel={openThemePanel}
+                          onOpenAnswerGuide={openAnswerGuide}
+                          onEnableSafeMode={enableSafeMode}
+                        />
+                      ) : activeTab === "trail" ? (
+                        trailMode === "lesson" ? (
+                          <LessonScreen
+                            track={activeTrack}
+                            step={focusedStep}
+                            stepNumber={currentFocusIndex + 1}
+                            stepTotal={activeTrack.steps.length}
+                            progressPercent={Math.round(((currentFocusIndex + 1) / activeTrack.steps.length) * 100)}
+                            selectedChoice={selectedChoice}
+                            isCorrectChoice={isCorrectChoice}
+                            onBack={() => setTrailMode("map")}
+                            onChoose={chooseOption}
+                            onSkip={() => {
+                              setSelectedChoice(null);
+                              setTrailMode("map");
+                              setToast("Tutorial pulado. Voce pode voltar quando quiser.");
+                            }}
+                            onContinue={completeLesson}
+                            onOpenHelp={openLessonHelp}
                           />
-                        ) : activeTab === "trail" ? (
-                          trailMode === "lesson" ? (
-                            <LessonScreen
-                              track={activeTrack}
-                              step={focusedStep}
-                              stepNumber={currentFocusIndex + 1}
-                              stepTotal={activeTrack.steps.length}
-                              progressPercent={Math.round(((currentFocusIndex + 1) / activeTrack.steps.length) * 100)}
-                              selectedChoice={selectedChoice}
-                              isCorrectChoice={isCorrectChoice}
-                              onBack={() => setTrailMode("map")}
-                              onChoose={chooseOption}
-                              onSkip={() => {
-                                setSelectedChoice(null);
-                                setTrailMode("map");
-                                setToast("Tutorial pulado. Voce pode voltar quando quiser.");
-                              }}
-                              onContinue={completeLesson}
-                              onOpenHelp={openLessonHelp}
-                            />
-                          ) : trailMode === "celebration" && celebration ? (
+                        ) : trailMode === "celebration" && celebration ? (
                           <CelebrationScreen
+                            profile={profile}
                             stepTitle={celebration.title}
                             xpGain={celebration.xpGain}
                             rewardTitle={celebration.rewardTitle}
@@ -3298,42 +3715,43 @@ export default function App() {
                             onContinue={continueAfterCelebration}
                             onBack={returnAfterCelebration}
                           />
-                          ) : (
-                            <TrailScreen
-                              track={activeTrack}
-                              progressPercent={trailProgressPercent}
-                              currentProgress={currentProgress}
-                              totalSteps={activeTrack.steps.length}
-                              onOpenStep={openStep}
-                              getNodeStatus={getNodeStatus}
-                              onAskLia={() => askLia(activeTrack.suggestions[0])}
-                            />
-                          )
-                        ) : activeTab === "achievements" ? (
-                          <AchievementsScreen
-                            xp={xp}
-                            level={level}
-                            badgeCount={badgeCount}
-                            achievements={achievements}
-                            onOpenTrack={(serviceId) => openTrack(serviceId)}
-                            onOpenCertificate={openCertificate}
-                          />
                         ) : (
-                          <ProfileScreen
-                            totalCompleted={totalCompleted}
-                            totalSteps={totalSteps}
-                            xp={xp}
-                            level={level}
-                            badgeCount={badgeCount}
-                            tracks={appTracks}
-                            progressMap={progressMap}
-                            onOpenTrack={(serviceId) => openTrack(serviceId)}
-                            onOpenCertificate={openCertificate}
-                            onResetDemo={resetDemo}
+                          <TrailScreen
+                            track={activeTrack}
+                            progressPercent={trailProgressPercent}
+                            currentProgress={currentProgress}
+                            totalSteps={activeTrack.steps.length}
+                            onOpenStep={openStep}
+                            getNodeStatus={getNodeStatus}
+                            onAskLia={() => askLia(activeTrack.suggestions[0])}
                           />
-                        )}
-                      </div>
+                        )
+                      ) : activeTab === "achievements" ? (
+                        <AchievementsScreen
+                          xp={xp}
+                          level={level}
+                          badgeCount={badgeCount}
+                          achievements={achievements}
+                          onOpenTrack={(serviceId) => openTrack(serviceId)}
+                          onOpenCertificate={openCertificate}
+                        />
+                      ) : (
+                        <ProfileScreen
+                          profile={profile}
+                          totalCompleted={totalCompleted}
+                          totalSteps={totalSteps}
+                          xp={xp}
+                          level={level}
+                          badgeCount={badgeCount}
+                          tracks={appTracks}
+                          progressMap={progressMap}
+                          onOpenTrack={(serviceId) => openTrack(serviceId)}
+                          onOpenCertificate={openCertificate}
+                          onResetDemo={resetDemo}
+                        />
+                      )}
                     </div>
+                  </div>
                 </div>
 
                 <aside
@@ -3347,8 +3765,8 @@ export default function App() {
                   <div className="assistant-panel__handle"></div>
                   <div className="assistant-panel__header">
                     <div>
-                      <p className="assistant-panel__eyebrow">lia responde</p>
-                      <h2 id="assistant-panel-title">Diga o que voce quer resolver</h2>
+                      <p className="assistant-panel__eyebrow">lia em breve</p>
+                      <h2 id="assistant-panel-title">Envie sua mensagem para a futura LIA</h2>
                     </div>
                     <button
                       type="button"
@@ -3370,20 +3788,12 @@ export default function App() {
                     ))}
                   </div>
 
-                  <div className="assistant-suggestions">
-                    {activeTrack.suggestions.map((suggestion) => (
-                      <button key={suggestion} type="button" onClick={() => askLia(suggestion)}>
-                        {suggestion}
-                      </button>
-                    ))}
-                  </div>
-
                   <form className="assistant-form" onSubmit={submitAssistant}>
                     <input
                       type="text"
                       value={assistantInput}
                       onChange={(event) => setAssistantInput(event.target.value)}
-                      placeholder="Ex: preciso de abrigo urgente"
+                      placeholder="Digite sua pergunta para a futura LIA"
                       maxLength={140}
                     />
                     <button type="submit">Enviar</button>
@@ -3419,6 +3829,7 @@ export default function App() {
                     }
                     setDetailPanel(null);
                   }}
+                  onOpenDetailPanel={(panel) => setDetailPanel(panel)}
                   onOpenTrack={openTrack}
                   onAskLia={askLia}
                   onReadAloud={readPanelAloud}
@@ -3426,6 +3837,7 @@ export default function App() {
 
                 <CertificateSheet
                   open={certificateOpen}
+                  profile={profile}
                   level={level}
                   xp={xp}
                   totalCompleted={totalCompleted}
@@ -3601,18 +4013,21 @@ function HomeScreen({
   tracks,
   activeServiceId,
   featuredAnswers,
-  popularAnswersByTrack,
   searchValue,
   onSearchChange,
+  onSubmitSearch,
+  onClearSearch,
   answers,
   onAskLia,
   onSwitchService,
   onOpenTrack,
+  onOpenThemePanel,
   onOpenAnswerGuide,
   onEnableSafeMode,
 }) {
   const trimmedSearch = searchValue.trim();
   const visibleAnswers = trimmedSearch ? answers : answers.slice(0, 4);
+  const themeHighlights = featuredAnswers.slice(0, 2);
   const resultsTitle = trimmedSearch ? "Resultados da busca" : `Atalhos em ${track.label}`;
   const resultsCopy = trimmedSearch
     ? "Abrimos as portas mais provaveis para o que foi digitado."
@@ -3626,7 +4041,13 @@ function HomeScreen({
         <p>Digite sua situacao, escolha um tema abaixo ou comece pelos exemplos mais buscados.</p>
       </div>
 
-      <label className="search-card">
+      <form
+        className="search-card"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSubmitSearch();
+        }}
+      >
         <span>Buscar por situacao, direito ou plataforma</span>
         <input
           type="text"
@@ -3635,7 +4056,15 @@ function HomeScreen({
           placeholder="Ex: medida protetiva, Meu INSS, absorvente"
         />
         <small className="search-card__helper">Exemplos: abrigo urgente, curso gratuito, saude da mulher, igualdade salarial.</small>
-      </label>
+        <div className="search-card__actions">
+          <button type="submit" className="solid-button">
+            Buscar
+          </button>
+          <button type="button" className="ghost-button" onClick={onClearSearch}>
+            Limpar
+          </button>
+        </div>
+      </form>
 
       <div className="home-quick-actions" aria-label="Atalhos rapidos">
         <a href="tel:190">190 emergencia</a>
@@ -3646,57 +4075,44 @@ function HomeScreen({
         </button>
       </div>
 
-      <section className="resource-section">
+      <section className="resource-section" id="home-themes">
         <div className="section-heading">
           <div>
-            <p className="section-copy__eyebrow">filtros</p>
-            <h2>Escolha um tema para afinar a busca</h2>
+            <p className="section-copy__eyebrow">temas e atalhos</p>
+            <h2>Escolha um tema e veja os exemplos mais buscados</h2>
+            <p className="results-section__copy">O tema afina a home e mostra so os atalhos mais uteis para comecar.</p>
           </div>
         </div>
 
         <ServiceChips tracks={tracks} activeServiceId={activeServiceId} onSelect={onSwitchService} />
-      </section>
 
-      <section className="resource-section">
-        <div className="section-heading">
-          <div>
-            <p className="section-copy__eyebrow">mais buscados</p>
-            <h2>Exemplos populares por tema</h2>
+        <article className="popular-theme is-active">
+          <div className="popular-theme__header">
+            <strong>{track.label}</strong>
+            <div className="popular-theme__actions">
+              <button type="button" className="text-button" onClick={onOpenThemePanel}>
+                Ver mais
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div className="popular-grid">
-          {popularAnswersByTrack.map((group) => (
-            <article key={group.trackId} className={`popular-theme ${group.trackId === activeServiceId ? "is-active" : ""}`}>
-              <div className="popular-theme__header">
-                <strong>{group.label}</strong>
-                <button type="button" className="text-button" onClick={() => onSwitchService(group.trackId)}>
-                  Ver tema
-                </button>
-              </div>
-
-              <div className="popular-theme__list">
-                {group.answers.map((answer) => (
-                  <button
-                    key={answer.id}
-                    type="button"
-                    className="popular-hit"
-                    onClick={() => {
-                      onSwitchService(group.trackId);
-                      onOpenAnswerGuide(answer);
-                    }}
-                  >
-                    <strong>{answer.title}</strong>
-                    <span>{answer.platform}</span>
-                  </button>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+          <div className="popular-theme__list">
+            {themeHighlights.map((answer) => (
+              <button
+                key={answer.id}
+                type="button"
+                className="popular-hit"
+                onClick={() => onOpenAnswerGuide(answer)}
+              >
+                <strong>{answer.title}</strong>
+                <span>{answer.platform}</span>
+              </button>
+            ))}
+          </div>
+        </article>
       </section>
 
-      <section className="results-section">
+      <section className="results-section" id="home-results">
         <div className="section-heading">
           <div>
             <p className="section-copy__eyebrow">resultado rapido</p>
@@ -3763,6 +4179,23 @@ function HomeScreen({
 }
 
 function TrailScreen({ track, progressPercent, currentProgress, totalSteps, onOpenStep, getNodeStatus, onAskLia }) {
+  const branchCount = track.branches?.length || 0;
+  const pathNodes = [
+    ...track.steps.map((step, index) => ({
+      ...step,
+      nodeKind: "lesson",
+      nodeStatus: getNodeStatus(index),
+      nodeOrder: index,
+    })),
+    ...(track.branches || []).map((branch, index) => ({
+      ...branch,
+      nodeKind: "branch",
+      nodeStatus: "future",
+      nodeOrder: track.steps.length + index,
+      rootSide: index % 2 === 0 ? "left" : "right",
+    })),
+  ];
+
   return (
     <>
       <div className="section-copy section-copy--center">
@@ -3773,7 +4206,7 @@ function TrailScreen({ track, progressPercent, currentProgress, totalSteps, onOp
       <article className="progress-card">
         <div className="progress-card__ribbon">+{track.progressReward} XP</div>
         <div className="progress-card__row">
-          <strong>Progresso Atual</strong>
+          <strong>Fase inicial jogavel</strong>
           <div>
             <b>{progressPercent}%</b> concluido
           </div>
@@ -3781,32 +4214,60 @@ function TrailScreen({ track, progressPercent, currentProgress, totalSteps, onOp
         <div className="progress-bar">
           <div className="progress-bar__fill" style={{ width: `${progressPercent}%` }}></div>
         </div>
+        {branchCount ? (
+          <small className="progress-card__helper">
+            {totalSteps} licoes liberadas agora e {branchCount} caminho(s) especifico(s) visiveis, mas bloqueados neste MVP.
+          </small>
+        ) : null}
       </article>
 
       <section className="trail-map">
         <div className="trail-map__line"></div>
-        {track.steps.map((step, index) => {
-          const status = getNodeStatus(index);
+        {pathNodes.map((node) => {
+          const isLesson = node.nodeKind === "lesson";
+          const status = node.nodeStatus;
           const isCurrent = status === "current";
 
           return (
-            <div key={step.id} className="trail-map__item" style={{ "--delay": `${index * 90}ms` }}>
-              <button
-                type="button"
-                className={`trail-node trail-node--${status}`}
-                onClick={() => onOpenStep(index)}
-                aria-label={`${step.title}. ${status === "done" ? "Concluido" : status === "current" ? "Etapa atual" : "Bloqueado"}`}
-              >
-                <StepIcon type={status === "done" ? "check" : status === "locked" ? "lock" : step.icon} />
-              </button>
+            <div
+              key={node.id}
+              className={`trail-map__item ${isLesson ? "" : `trail-map__item--future trail-map__item--${node.rootSide}`}`}
+              style={{ "--delay": `${node.nodeOrder * 90}ms` }}
+            >
+              {isLesson ? (
+                <button
+                  type="button"
+                  className={`trail-node trail-node--${status}`}
+                  onClick={() => onOpenStep(node.nodeOrder)}
+                  aria-label={`${node.title}. ${status === "done" ? "Concluido" : status === "current" ? "Etapa atual" : "Bloqueado"}`}
+                >
+                  <StepIcon type={status === "done" ? "check" : status === "locked" ? "lock" : node.icon} />
+                </button>
+              ) : (
+                <div className="trail-node trail-node--future" aria-hidden="true">
+                  <StepIcon type="lock" />
+                </div>
+              )}
 
-              <div className="trail-map__label">
-                <strong>{step.title}</strong>
-                <span>{status === "done" ? "Concluido" : status === "current" ? "Etapa atual" : "Bloqueado"}</span>
-              </div>
+              {isLesson ? (
+                <div className="trail-map__label">
+                  <strong>{node.title}</strong>
+                  <span>
+                    {status === "done"
+                      ? "Concluido"
+                      : status === "current"
+                        ? "Etapa atual"
+                        : "Bloqueado"}
+                    </span>
+                </div>
+              ) : (
+                <div className="trail-map__label trail-map__label--future">
+                  <strong>{node.title}</strong>
+                </div>
+              )}
 
               {isCurrent ? (
-                <button type="button" className="trail-callout" onClick={() => onOpenStep(index)}>
+                <button type="button" className="trail-callout" onClick={() => onOpenStep(node.nodeOrder)}>
                   Vamos la!
                 </button>
               ) : null}
@@ -3910,7 +4371,6 @@ function LessonScreen({
           </div>
 
           <div className="tutor-bubble">
-            <div className="tutor-bubble__pointer"></div>
             <p>{tutorMessage}</p>
             <div className="tutor-bubble__avatar">
               <PersonAvatar compact />
@@ -3941,7 +4401,7 @@ function LessonScreen({
   );
 }
 
-function CelebrationScreen({ stepTitle, xpGain, rewardTitle, rewardText, level, progress, onContinue, onBack }) {
+function CelebrationScreen({ profile, stepTitle, xpGain, rewardTitle, rewardText, level, progress, onContinue, onBack }) {
   return (
     <>
       <div className="celebration-hero">
@@ -3950,7 +4410,7 @@ function CelebrationScreen({ stepTitle, xpGain, rewardTitle, rewardText, level, 
             <StepIcon type="shield" />
           </div>
         </div>
-        <h1>Parabens, Maria!</h1>
+        <h1>Parabens, {profile.name}!</h1>
         <p>Voce concluiu a etapa {stepTitle} e avancou no seu caminho digital.</p>
       </div>
 
@@ -4058,7 +4518,7 @@ function AchievementsScreen({ xp, level, badgeCount, achievements, onOpenTrack, 
   );
 }
 
-function ProfileScreen({ totalCompleted, totalSteps, xp, level, badgeCount, tracks, progressMap, onOpenTrack, onOpenCertificate, onResetDemo }) {
+function ProfileScreen({ profile, totalCompleted, totalSteps, xp, level, badgeCount, tracks, progressMap, onOpenTrack, onOpenCertificate, onResetDemo }) {
   return (
     <>
       <div className="section-copy">
@@ -4073,8 +4533,10 @@ function ProfileScreen({ totalCompleted, totalSteps, xp, level, badgeCount, trac
             <PersonAvatar compact />
           </div>
           <div>
-            <strong>Maria Santos</strong>
-            <span>Exploradora digital</span>
+            <strong>{profile.name}</strong>
+            <span>{profile.roleLabel}</span>
+            <small>{profile.subtitle}</small>
+            <small>ID local: {profile.id}</small>
           </div>
         </div>
 
@@ -4207,7 +4669,15 @@ function MenuSheet({
   );
 }
 
-function DetailSheet({ panel, speechSupported, onClose, onOpenTrack, onAskLia, onReadAloud }) {
+function DetailSheet({
+  panel,
+  speechSupported,
+  onClose,
+  onOpenDetailPanel,
+  onOpenTrack,
+  onAskLia,
+  onReadAloud,
+}) {
   if (!panel) return null;
 
   const metaItems = [
@@ -4258,6 +4728,148 @@ function DetailSheet({ panel, speechSupported, onClose, onOpenTrack, onAskLia, o
                 </div>
               </article>
             ))}
+          </div>
+        </aside>
+      </>
+    );
+  }
+
+  if (panel.kind === "theme") {
+    const sections = [
+      {
+        key: "regional",
+        title: "Goiânia, Goias e rede local",
+        copy: "Comece pelo que esta mais perto da realidade local da pessoa: cidade, estado e rede de apoio da regiao.",
+        items: panel.groupedEntries?.regional || [],
+      },
+      {
+        key: "federal",
+        title: "Servicos e direitos federais",
+        copy: "Depois veja os canais nacionais, programas federais e direitos que valem de forma mais ampla.",
+        items: panel.groupedEntries?.federal || [],
+      },
+    ].filter((section) => section.items.length);
+
+    return (
+      <>
+        <div className="sheet-scrim is-visible" onClick={onClose}></div>
+        <aside className="sheet-card detail-sheet is-open" aria-hidden={false} role="dialog" aria-modal="true">
+          <div className="sheet-card__handle"></div>
+          <div className="sheet-card__header">
+            <div>
+              <p className="assistant-panel__eyebrow">ver mais</p>
+              <h2>{panel.title}</h2>
+            </div>
+            <div className="sheet-card__header-actions">
+              <button type="button" className="text-button" onClick={onClose}>
+                Fechar
+              </button>
+            </div>
+          </div>
+
+          <p className="sheet-card__copy">{panel.subtitle}</p>
+
+          {sections.map((section) => (
+            <section key={section.key} className="sheet-block">
+              <h3>{section.title}</h3>
+              <p className="sheet-card__copy">{section.copy}</p>
+              {[
+                {
+                  key: "resource",
+                  title: "Servicos para resolver agora",
+                  copy: "Apps, canais e portas oficiais para usar primeiro.",
+                },
+                {
+                  key: "guide",
+                  title: "Beneficios e ajuda",
+                  copy: "Apoios, programas e caminhos praticos para comecar.",
+                },
+                {
+                  key: "right",
+                  title: "Direitos para entender melhor",
+                  copy: "Explicacoes simples sobre direitos ligados a esse tema.",
+                },
+              ]
+                .map((category) => ({
+                  ...category,
+                  items: section.items.filter((entry) => entry.entryKind === category.key),
+                }))
+                .filter((category) => category.items.length)
+                .map((category) => (
+                  <div key={`${section.key}-${category.key}`} className="sheet-block">
+                    <h3>{category.title}</h3>
+                    <p className="sheet-card__copy">{category.copy}</p>
+                    <div className="source-stack">
+                      {category.items.map((entry) => (
+                        <article key={`${section.key}-${entry.entryKind}-${entry.entryId}`} className="source-card">
+                          <span className="resource-card__tag">{entry.entryTypeLabel}</span>
+                          <strong>{entry.title}</strong>
+                          <span>{entry.subtitle}</span>
+                          {entry.platform ? <small>Plataforma: {entry.platform}</small> : null}
+                          {entry.where ? <small>Onde procurar: {entry.where}</small> : null}
+                          {entry.territory ? <small>Territorio: {entry.territory}</small> : null}
+                          {entry.law ? <small>Base legal: {entry.law}</small> : null}
+
+                          {entry.steps?.length ? (
+                            <div className="sheet-list">
+                              {entry.steps.map((step) => (
+                                <div key={`${entry.entryId}-${step}`} className="sheet-list__item">
+                                  <span className="sheet-list__dot"></span>
+                                  <p>{step}</p>
+                                </div>
+                              ))}
+                            </div>
+                          ) : null}
+
+                          {entry.documents?.length ? (
+                            <div className="chip-list">
+                              {entry.documents.map((document) => (
+                                <span key={`${entry.entryId}-${document}`} className="info-chip">
+                                  {document}
+                                </span>
+                              ))}
+                            </div>
+                          ) : null}
+
+                          {entry.sources?.length ? (
+                            <div className="source-links source-links--stack">
+                              {entry.sources.map((source) => (
+                                <a key={`${entry.entryId}-${source.label}-${source.url}`} href={source.url} {...getLinkProps(source.url)}>
+                                  {source.label}
+                                </a>
+                              ))}
+                            </div>
+                          ) : null}
+
+                          {entry.warning ? <p className="sheet-warning">{entry.warning}</p> : null}
+                          {entry.note ? <p className="sheet-note">{entry.note}</p> : null}
+
+                          <div className="source-links">
+                            <button
+                              type="button"
+                              onClick={() => onOpenDetailPanel(entry.detailPanel)}
+                            >
+                              {entry.actionLabel}
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </section>
+          ))}
+
+          {panel.note ? <p className="sheet-note">{panel.note}</p> : null}
+          {panel.checkedAt ? <p className="sheet-review">Conteudo revisado em {panel.checkedAt}</p> : null}
+
+          <div className="sheet-actions">
+            <button type="button" className="solid-button" onClick={() => onOpenTrack(panel.serviceId)}>
+              Abrir trilha
+            </button>
+            <button type="button" className="ghost-button" onClick={() => onAskLia(panel.title)}>
+              Perguntar pra Lia
+            </button>
           </div>
         </aside>
       </>
@@ -4369,7 +4981,7 @@ function DetailSheet({ panel, speechSupported, onClose, onOpenTrack, onAskLia, o
   );
 }
 
-function CertificateSheet({ open, level, xp, totalCompleted, totalSteps, completedTracks, onClose, onShare }) {
+function CertificateSheet({ open, profile, level, xp, totalCompleted, totalSteps, completedTracks, onClose, onShare }) {
   return (
     <>
       <div className={`sheet-scrim ${open ? "is-visible" : ""}`} onClick={onClose}></div>
@@ -4389,8 +5001,8 @@ function CertificateSheet({ open, level, xp, totalCompleted, totalSteps, complet
           <div className="certificate-sheet__seal">
             <BadgeIcon />
           </div>
-          <strong>Maria Santos</strong>
-          <span>Exploradora digital de servicos publicos</span>
+          <strong>{profile.name}</strong>
+          <span>{profile.subtitle}</span>
         </div>
 
         <div className="certificate-sheet__metrics">
@@ -4538,10 +5150,28 @@ function MenuIcon() {
 
 function PersonAvatar({ compact = false }) {
   return (
-    <div className={`avatar-portrait ${compact ? "is-compact" : ""}`}>
-      <span className="avatar-portrait__hair"></span>
-      <span className="avatar-portrait__face"></span>
-      <span className="avatar-portrait__body"></span>
+    <div className={`avatar-logo ${compact ? "is-compact" : ""}`} aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" className="avatar-logo__bg" />
+        <circle cx="32" cy="32" r="29" className="avatar-logo__ring" />
+        <path
+          className="avatar-logo__blindfold"
+          d="M20 19.5c4.2-3.1 8-4.6 12.2-4.6 5.1 0 9.1 1.9 12.5 5.1l-1.9 2.3c-3-2.2-6.4-3.5-10.8-3.5-3.6 0-7 1.1-10.1 3.4z"
+        />
+        <path
+          className="avatar-logo__head"
+          d="M32 17.4c4.6 0 8.4 3.7 8.4 8.2 0 4.4-3.8 8-8.4 8s-8.4-3.6-8.4-8c0-4.5 3.8-8.2 8.4-8.2z"
+        />
+        <path
+          className="avatar-logo__robe"
+          d="M21.2 48.8c1.7-8.2 6.3-12.8 10.8-12.8 4.6 0 9.2 4.6 10.8 12.8H21.2z"
+        />
+        <path className="avatar-logo__neck" d="M29.4 31.7h5.2v6.2h-5.2z" />
+        <path
+          className="avatar-logo__scale"
+          d="M46.5 27.5a2.2 2.2 0 1 1 2.2 2.2h-1.2v9.4l6 1.2 3.1 7.1a1.6 1.6 0 0 1-1.5 2.3H42.4a1.6 1.6 0 0 1-1.5-2.3l3.1-7.1 6-1.2v-9.4h-1.3a2.2 2.2 0 0 1-2.2-2.2zm-1.1 14.4-1.8 4.2h10.1l-1.8-4.2zm-27.9-14.4a2.2 2.2 0 1 0-2.2 2.2h1.2v9.4l-6 1.2-3.1 7.1a1.6 1.6 0 0 0 1.5 2.3h12.7a1.6 1.6 0 0 0 1.5-2.3l-3.1-7.1-6-1.2v-9.4h1.3a2.2 2.2 0 0 0 2.2-2.2zm1.1 14.4 1.8 4.2H10.3l1.8-4.2z"
+        />
+      </svg>
     </div>
   );
 }
